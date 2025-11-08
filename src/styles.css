@@ -1,0 +1,322 @@
+/* --- GLOBAL & FONT STYLES --- */
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap");
+
+:root {
+  --primary-color: #007bff;
+  --primary-hover: #0056b3;
+  --light-gray: #0eeca2;
+  --medium-gray: #dfe3e6;
+  --dark-gray: #8a8a8a;
+  --text-color: #333;
+  --bg-color: #ffffff;
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --border-radius: 8px;
+}
+
+body {
+  font-family: "Lato", sans-serif;
+  background-color: var(--light-gray);
+  color: var(--text-color);
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; 
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ----------------- NEW: WEEK VIEW CONTAINER ----------------- */
+.App-week-view {
+width: 100%;
+  max-width: 1200px; /* Constrain the overall width for the dashboard look */
+  margin: 0 auto; /* Center the week view on the page */
+  
+  display: grid;
+  /* Define 3 columns of equal width (1fr) */
+  grid-template-columns: repeat(3, 1fr); 
+  /* Define 2 rows (or more, if content wraps) */
+  /* grid-template-rows: repeat(2, auto); */ 
+  
+  gap: 20px; /* Spacing between day containers */
+  padding: 20px;
+}
+
+/* --- APP CONTAINER (Now one of 7 day containers) --- */
+.todo-app-container {
+  width: auto; 
+  background: var(--bg-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  border: 1px solid var(--medium-gray); 
+}
+
+/* HIGHLIGHT: Current Day Styling */
+.todo-app-container.today-highlight {
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.2);
+}
+
+/* Header Styling - Today vs. Other Days */
+.app-header {
+  padding: 20px; /* Reduced slightly for week view */
+  background-color: var(--primary-color);
+  color: white;
+  min-height: 80px; /* Give it a fixed height for consistent look */
+}
+.app-header h1 {
+  margin: 0;
+  font-size: 1.5rem; /* Reduced size for multiple columns */
+}
+.app-header p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  /* Ensuring the date is visible and has enough contrast on the primary color */
+  color: white; 
+  opacity: 1; /* Ensure full visibility */
+}
+
+/* Grey out headers for non-current days */
+.todo-app-container:not(.today-highlight) .app-header {
+    background-color: var(--medium-gray); 
+    color: var(--text-color);
+}
+/* *** REMOVED: The selector that made the date transparent for non-today containers. *** */
+.todo-app-container:not(.today-highlight) .app-header p {
+    /* Set text color for the date on non-current days */
+    color: var(--dark-gray); 
+    opacity: 1;
+}
+
+
+/* ----------------- 2. ADD TODO FORM ----------------- */
+/* Only visible in the 'today-highlight' container */
+.add-todo-form {
+  display: flex;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--medium-gray);
+  gap: 8px;
+}
+
+.todo-input {
+  flex-grow: 1;
+  border: 1px solid var(--medium-gray); /* Reduced border size */
+  border-radius: 4px; /* Reduced border radius */
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.todo-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.15); /* Reduced shadow */
+}
+
+.todo-add-btn {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 15px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.todo-add-btn:hover {
+  background: var(--primary-hover);
+}
+
+/* ----------------- 3. TASK LIST ----------------- */
+.todo-list-container {
+  padding: 0 20px 20px 20px;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--medium-gray);
+  margin-bottom: 8px;
+}
+
+.list-header h2 {
+  margin: 0;
+  font-size: 1.2rem; /* Reduced size */
+}
+
+.task-counter {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-color); /* Changed text color to maintain contrast */
+  /* 🟡 NEW: Change background to yellow/amber */
+  background: #ffdd57; 
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  /* Max height with scrollbar for long lists on small containers */
+  max-height: 300px;
+  overflow-y: auto; 
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 20px 10px;
+  color: var(--dark-gray);
+}
+.empty-state p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* --- INDIVIDUAL TODO ITEM --- */
+.todo-item {
+  display: flex;
+  align-items: center;
+  padding: 6px 0;
+  animation: fadeIn 0.3s ease forwards;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.todo-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  flex-grow: 1;
+}
+
+/* Hide default checkbox */
+.todo-checkbox {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+/* Custom checkbox style */
+.custom-checkbox {
+  width: 18px; /* Slightly smaller */
+  height: 18px;
+  border: 2px solid var(--medium-gray);
+  border-radius: 4px;
+  margin-right: 12px;
+  display: inline-block;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  position: relative;
+}
+
+/* Custom checkmark (hidden by default) */
+.custom-checkbox::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 4px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* Style custom checkbox when checked */
+.todo-checkbox:checked + .custom-checkbox {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+}
+.todo-checkbox:checked + .custom-checkbox::after {
+  opacity: 1;
+}
+
+/* Style label text */
+.todo-text {
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: text-decoration 0.3s ease, color 0.3s ease;
+}
+
+/* --- TASK STATES (PENDING vs COMPLETED) --- */
+
+/* Pending (default - highlights remaining tasks) */
+.todo-item.pending .todo-text {
+  color: var(--text-color);
+}
+
+/* Completed tasks are faded and struck-through */
+.todo-item.completed .todo-text {
+  color: var(--dark-gray);
+  text-decoration: line-through;
+}
+.todo-item.completed {
+  opacity: 0.7;
+}
+
+/* ----------------- 4. LIST FOOTER ----------------- */
+/* (Removed the footer and 'Clear Completed' button to keep week view simple) */
+
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+  .App-week-view {
+    /* Stack containers on top of each other on smaller screens */
+    grid-template-columns: 1fr; 
+    padding: 0;
+  }
+  .todo-app-container {
+    margin-bottom: 20px;
+  }
+  .app-header {
+    padding: 16px;
+    min-height: auto;
+  }
+}
+/* --- 4. LIST FOOTER STYLES --- */
+.list-footer {
+  padding: 15px 20px;
+  border-top: 1px solid var(--medium-gray);
+  text-align: right; /* Align button to the right */
+}
+
+.clear-completed-btn {
+  background: transparent;
+  color: var(--dark-gray);
+  border: none;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.clear-completed-btn:hover {
+  color: var(--primary-color);
+}
